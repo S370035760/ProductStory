@@ -1,18 +1,20 @@
 # ProductStory · 商品短片
 
-把一张商品图、几句真实卖点和手里的镜头做成 **9∶16 微信视频号短片**。用 ComfyUI 拖节点，或在 Codex 里通过 `$product-story` 描述需求。两边都能读写同一份 `story.json`。
+把一张商品图、几句真实卖点和手里的镜头做成 **9∶16 微信视频号短片**。用 ComfyUI 拖节点，或在 Codex 里选择 `ProductStory` 描述需求。两边都能读写同一份 `story.json`。
 
 - **先看样片**　没有显卡或模型也能试。虚构的点阵本样图由程序绘制，配乐由程序合成。
 - **再换商品**　保留原图上的包装和字样，支持截图透视校正。开场、用法和细节可接 AI 生成视频、实拍素材或静帧。
 - **最后验片**　每次单独保存 MP4、封面、字幕、音轨和可编辑分镜。打开 `watch.html`，点击台词跳到对应镜头。
 
-[ComfyUI 工作流](example_workflows) · [Codex 技能](plugins/productstory/skills/product-story/SKILL.md) · [15 秒分镜](docs/short.json) · [30 秒分镜](docs/story.json) · [命令行与本地配音](docs/usage.md)
+[下载 v1.0.0 源码包](https://github.com/S370035760/ProductStory/releases/download/v1.0.0/ProductStory-1.0.0.zip) · [ComfyUI 工作流](example_workflows) · [Codex 技能](plugins/productstory/skills/product-story/SKILL.md) · [15 秒分镜](docs/short.json) · [30 秒分镜](docs/story.json) · [命令行与本地配音](docs/usage.md)
 
 ## 从这里开始
 
 通用环境需要 Python 3.10 或更高版本、Pillow、NumPy、带 libx264 与 AAC 编码器的 FFmpeg、ffprobe 和中文字体。把 `ffmpeg` 与 `ffprobe` 加入 PATH。找不到字体时，设置环境变量 `PRODUCT_STORY_FONT` 为本地中文字体文件的绝对路径。
 
 ### ComfyUI
+
+解压上方的 ZIP，把 `ProductStory` 文件夹放入 `custom_nodes`，或用下面的 Git 命令安装。两种方法任选一种。
 
 使用支持 `VIDEO`、`LoadVideo` 和 `comfy_api.input_impl.VideoFromFile` 的 ComfyUI。在 **ComfyUI 根目录**执行，安装依赖时选择运行 ComfyUI 的那个 Python。已满足依赖可以跳过第二行。
 
@@ -42,9 +44,9 @@ codex plugin marketplace add S370035760/ProductStory
 codex plugin add product-story@product-story-tools
 ```
 
-新开会话，附上商品图和可以使用的素材。试试这样说。
+新开会话，输入 `$` 搜索并选择 `ProductStory`。在按插件名区分技能的客户端，完整名称为 `$product-story:product-story`。附上商品图和可以使用的素材，试试这样说。
 
-> $product-story 先提炼这段参考片的开场、转折和商品露出时机。把商品换成我发的帆布袋，事实只用两根提手和袋口按扣。按 15 秒旁白和 30 秒对话各写一版。先用商品图做预览，再列出需要生成的镜头。
+> `$product-story:product-story` 先提炼这段参考片的开场、转折和商品露出时机。把商品换成我发的帆布袋，事实只用两根提手和袋口按扣。按 15 秒旁白和 30 秒对话各写一版。先用商品图做预览，再列出需要生成的镜头。
 
 也可以直接给出三段镜头，请它合成并交付成片。Codex 和 ComfyUI 可以单独使用。两边同时安装时，复制 JSON 到分镜节点的 `story_json` 输入框即可复用时间线。
 

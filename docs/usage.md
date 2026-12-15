@@ -39,7 +39,7 @@ python plugins/productstory/run.py new --name "随行帆布袋" --hook "腾不�
 python plugins/productstory/run.py wan --plan PLAN.json --scene hook --image start.png --unet VIDEO_MODEL.safetensors --clip TEXT_ENCODER.safetensors --vae VAE.safetensors --seed 7 --out renders
 ```
 
-为指定的 `scene` 生成 ComfyUI API 图。换成服务器里实际存在的 **Wan 2.2 TI2V 5B** 扩散模型、匹配的文本编码器与 VAE。首帧要放在该 ComfyUI 的 `input` 根目录，只传文件名。图默认使用 480×864，帧数向上对齐到 4n+1。将 API 图交给匹配的 ComfyUI 验证后再执行。生成完成后检查一致性，取出所需镜头。也可以用手里的原始视频直接合成。
+为指定的 `scene` 生成 ComfyUI API 图。换成服务器里实际存在的 **Wan 2.2 TI2V 5B** 扩散模型、匹配的文本编码器与 VAE。请使用单幅竖屏首帧。若素材是四格分镜表，先单独导出要生成的那一格，否则视频会保留整张拼图。首帧要放在该 ComfyUI 的 `input` 根目录，只传文件名。图默认使用 480×864，帧数向上对齐到 4n+1。将 API 图交给匹配的 ComfyUI 验证后再执行。生成完成后检查一致性，取出所需镜头。也可以用手里的原始视频直接合成。
 
 在 ComfyUI 里，`ProductStoryPrompt` 的输出可以接入现有视频工作流。按镜头生成，分批保存有助于节省内存。长视频建议先剪出需要的几秒，尤其是经过 `VIDEO` 端口时。
 
