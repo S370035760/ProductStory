@@ -1,0 +1,4 @@
+interface:
+  display_name: "ProductStory 商品短片"
+  short_description: "用商品原图、镜头和配音制作视频号竖屏短片，保留可编辑分镜和字幕"
+  default_prompt: "用 $product-story 把我的商品和参考片做成原创竖屏带货短片。"

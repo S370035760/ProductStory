@@ -1,0 +1,370 @@
+{
+  "last_node_id": 6,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "ProductStoryPlan",
+      "pos": [
+        0,
+        20
+      ],
+      "size": [
+        460,
+        605
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "分镜",
+          "type": "PRODUCTSTORY_PLAN",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "story_json",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        },
+        {
+          "name": "镜头清单",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 2
+        },
+        {
+          "name": "SRT",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProductStoryPlan"
+      },
+      "widgets_values": [
+        "short",
+        "点阵随记本",
+        "开会记了满满一页，下一步做什么？",
+        "左边记想法，右边只写下一步。",
+        "内页印着浅色点阵。",
+        "想看内页，点开商品卡看看。",
+        "",
+        "暖色台灯，自然的家庭短片",
+        ""
+      ],
+      "title": "01   按实际商品改写全部台词",
+      "color": "#223b36",
+      "bgcolor": "#2a4640"
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        720
+      ],
+      "size": [
+        360,
+        390
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "product.png",
+        "image"
+      ],
+      "title": "02   选择商品正面图"
+    },
+    {
+      "id": 3,
+      "type": "ProductStoryFace",
+      "pos": [
+        515,
+        775
+      ],
+      "size": [
+        360,
+        100
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "商品正面",
+          "type": "IMAGE",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProductStoryFace"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "03   四角透视校正  ·  可留空",
+      "color": "#223b36",
+      "bgcolor": "#2a4640"
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [
+        535,
+        20
+      ],
+      "size": [
+        340,
+        360
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "opening.png",
+        "image"
+      ],
+      "title": "04   选择开场画面或换成生成节点"
+    },
+    {
+      "id": 5,
+      "type": "ProductStoryClip",
+      "pos": [
+        535,
+        480
+      ],
+      "size": [
+        340,
+        170
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "frames",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": null
+        },
+        {
+          "name": "previous",
+          "type": "PRODUCTSTORY_CLIPS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "镜头组",
+          "type": "PRODUCTSTORY_CLIPS",
+          "links": [
+            5
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProductStoryClip"
+      },
+      "widgets_values": [
+        "hook",
+        24.0
+      ],
+      "title": "05   将开场接入 hook  ·  可继续串联",
+      "color": "#223b36",
+      "bgcolor": "#2a4640"
+    },
+    {
+      "id": 6,
+      "type": "ProductStoryExport",
+      "pos": [
+        1025,
+        210
+      ],
+      "size": [
+        400,
+        800
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "plan",
+          "type": "PRODUCTSTORY_PLAN",
+          "link": 3
+        },
+        {
+          "name": "product",
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "name": "clips",
+          "type": "PRODUCTSTORY_CLIPS",
+          "link": 5
+        },
+        {
+          "name": "voice",
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "music",
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "成片",
+          "type": "VIDEO",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "发布封面",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 1
+        },
+        {
+          "name": "成片目录",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProductStoryExport"
+      },
+      "widgets_values": [
+        "720",
+        "clay",
+        true,
+        true,
+        false,
+        "my-story"
+      ],
+      "title": "06   竖屏合成  ·  可接配音及配乐",
+      "color": "#223b36",
+      "bgcolor": "#2a4640"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      1,
+      0,
+      6,
+      0,
+      "PRODUCTSTORY_PLAN"
+    ],
+    [
+      4,
+      3,
+      0,
+      6,
+      1,
+      "IMAGE"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      2,
+      "PRODUCTSTORY_CLIPS"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.66,
+      "offset": [
+        145,
+        165
+      ]
+    }
+  },
+  "version": 0.4
+}

@@ -1,0 +1,15 @@
+{
+  "name": "product-story",
+  "version": "1.0.0",
+  "description": "视频号带货短片。分析参考片，生成分镜，合成商品原图、镜头与音轨。",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ProductStory 商品短片",
+    "shortDescription": "用商品原图和自有镜头制作 15 秒旁白或 30 秒剧情短片。",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "把这张商品图做成 15 秒竖屏带货视频，给我成片、封面和字幕。",
+      "拆解参考片的两次转折，换成我的商品，写一个新的 30 秒短剧。"
+    ]
+  }
+}

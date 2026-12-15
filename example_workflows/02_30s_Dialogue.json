@@ -1,0 +1,206 @@
+{
+  "last_node_id": 3,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "ProductStoryPlan",
+      "pos": [
+        0,
+        20
+      ],
+      "size": [
+        455,
+        615
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "分镜",
+          "type": "PRODUCTSTORY_PLAN",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "story_json",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        },
+        {
+          "name": "镜头清单",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 2
+        },
+        {
+          "name": "SRT",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProductStoryPlan"
+      },
+      "widgets_values": [
+        "story",
+        "点阵随记本",
+        "开会记了满满一页，下一步做什么？",
+        "左边记想法，右边只写下一步。",
+        "内页印着浅色点阵。",
+        "想看内页，点开商品卡看看。",
+        "",
+        "暖色台灯，自然的家庭短片",
+        ""
+      ],
+      "title": "01   填写商品事实与台词  ·  分镜",
+      "color": "#223b36",
+      "bgcolor": "#2a4640"
+    },
+    {
+      "id": 2,
+      "type": "ProductStorySample",
+      "pos": [
+        10,
+        715
+      ],
+      "size": [
+        435,
+        80
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "示例商品图",
+          "type": "IMAGE",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProductStorySample"
+      },
+      "widgets_values": [],
+      "title": "02   离线样品  ·  可替换为 Load Image",
+      "color": "#223b36",
+      "bgcolor": "#2a4640"
+    },
+    {
+      "id": 3,
+      "type": "ProductStoryExport",
+      "pos": [
+        585,
+        20
+      ],
+      "size": [
+        395,
+        780
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "plan",
+          "type": "PRODUCTSTORY_PLAN",
+          "link": 1
+        },
+        {
+          "name": "product",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "clips",
+          "type": "PRODUCTSTORY_CLIPS",
+          "link": null
+        },
+        {
+          "name": "voice",
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "music",
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "成片",
+          "type": "VIDEO",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "发布封面",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 1
+        },
+        {
+          "name": "成片目录",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProductStoryExport"
+      },
+      "widgets_values": [
+        "540",
+        "dusk",
+        true,
+        true,
+        false,
+        "story"
+      ],
+      "title": "03   运行后查看封面  ·  成片在 output/ProductStory",
+      "color": "#223b36",
+      "bgcolor": "#2a4640"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      0,
+      "PRODUCTSTORY_PLAN"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      1,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.8,
+      "offset": [
+        145,
+        165
+      ]
+    }
+  },
+  "version": 0.4
+}

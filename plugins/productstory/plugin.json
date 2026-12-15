@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "product-story",
+  "version": "1.0.0",
+  "description": "从商品事实和参考片生成可编辑分镜，合成视频号竖屏短片、字幕、封面与发布文案。"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "product-story-tools",
+  "interface": {
+    "displayName": "ProductStory"
+  },
+  "plugins": [
+    {
+      "name": "product-story",
+      "source": {
+        "source": "local",
+        "path": "./plugins/productstory"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

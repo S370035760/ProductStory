@@ -1,0 +1,48 @@
+{
+  "1": {
+    "class_type": "ProductStoryPlan",
+    "inputs": {
+      "variant": "short",
+      "product_name": "点阵随记本",
+      "hook": "开会记了满满一页，下一步做什么？",
+      "action": "左边记想法，右边只写下一步。",
+      "fact": "内页印着浅色点阵。",
+      "cta": "想看内页，点开商品卡看看。",
+      "audience": "",
+      "style": "暖色台灯，自然的家庭短片",
+      "story_json": ""
+    },
+    "_meta": {
+      "title": "01   填写商品事实与台词  ·  分镜"
+    }
+  },
+  "2": {
+    "class_type": "ProductStorySample",
+    "inputs": {},
+    "_meta": {
+      "title": "02   离线样品  ·  可替换为 Load Image"
+    }
+  },
+  "3": {
+    "class_type": "ProductStoryExport",
+    "inputs": {
+      "plan": [
+        "1",
+        0
+      ],
+      "product": [
+        "2",
+        0
+      ],
+      "width": "540",
+      "theme": "pine",
+      "captions": true,
+      "piano": true,
+      "strict": false,
+      "prefix": "short"
+    },
+    "_meta": {
+      "title": "03   运行后查看封面  ·  成片在 output/ProductStory"
+    }
+  }
+}
